@@ -91,6 +91,13 @@ header.hero{padding:28px 4px 8px;text-align:center}
 .ticket-dates{display:grid;gap:10px;margin-top:12px}
 .ticket-dates label{font-weight:600;font-size:.92rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .ticket-dates input[type="date"]{border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px}
+.grades{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}
+.grades th,.grades td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.grades th:last-child,.grades td:last-child{text-align:right;white-space:nowrap}
+.grades .gbar{display:inline-block;width:90px;height:10px;background:var(--surface-soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;vertical-align:middle;margin-right:8px}
+.grades .gbar>i{display:block;height:100%;background:var(--accent)}
+.grades tr.weak td{font-weight:600}
+.grades tr.weak td:last-child{color:var(--danger)}
 .expiry{font-size:.88rem;font-weight:700}
 .expiry.ok{color:var(--ok)} .expiry.soon{color:var(--gold-ink)} .expiry.overdue{color:var(--danger)}
 .data-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -166,6 +173,28 @@ footer{margin-top:28px;text-align:center;color:var(--ink-faint);font-size:.88rem
         </label>
       </div>
       <div class="reminder" id="asthmaReminder">🩺 Annual GP Asthma Action Plan: add the date of your last check above and I&rsquo;ll remind you when the next one is due.</div>
+    </section>
+
+    <section class="card" id="gradesCard">
+      <h2>📊 My Year 9 results (2026) <span class="count">from SEQTA</span></h2>
+      <p>End of Year 9, straight from SEQTA. Maths is the one to fix — everything else is above the Year 10 cut-offs.</p>
+      <table class="grades">
+        <thead><tr><th>Subject</th><th>Average</th></tr></thead>
+        <tbody>
+          <tr class="weak"><td>9 Mathematics 1.1</td><td><span class="gbar"><i style="width:55%"></i></span>~55%*</td></tr>
+          <tr><td>Year 9 Science</td><td><span class="gbar"><i style="width:82%"></i></span>81.86%</td></tr>
+          <tr><td>English</td><td><span class="gbar"><i style="width:65%"></i></span>65.13%</td></tr>
+          <tr><td>Humanities &amp; Social Sciences</td><td><span class="gbar"><i style="width:85%"></i></span>~85%*</td></tr>
+          <tr><td>Religious Education</td><td><span class="gbar"><i style="width:75%"></i></span>75.19%</td></tr>
+          <tr><td>Physical Education</td><td><span class="gbar"><i style="width:73%"></i></span>72.65%</td></tr>
+          <tr><td>Health Education</td><td><span class="gbar"><i style="width:83%"></i></span>83.47%</td></tr>
+          <tr><td>Coding</td><td><span class="gbar"><i style="width:83%"></i></span>82.96%</td></tr>
+          <tr><td>Materials Technology (Wood)</td><td><span class="gbar"><i style="width:68%"></i></span>~68%*</td></tr>
+          <tr><td>Drama (Semester 1)</td><td><span class="gbar"><i style="width:77%"></i></span>77.15%</td></tr>
+          <tr><td>Media Year 9 (Semester 1)</td><td><span class="gbar"><i style="width:73%"></i></span>73.00%</td></tr>
+        </tbody>
+      </table>
+      <p style="color:var(--ink-soft);font-size:.9rem">* My calculation from the tasks shown in the screenshots — SEQTA&rsquo;s own average bar was scrolled off in those shots. Maths: released tests only, Test 6 (Non-Linear Relationships, 17 Nov 2026) was still pending. Wood: grazing board tasks only, the chess board (60% of the grade) was still pending. Maths test scores: Algebra &amp; Indices 36.36%, Measurement &amp; Probability 50%, Simultaneous Equations 50%, Similarity &amp; Trigonometry 61.36%, Linear Relationships (resit) 63.27%, Financial Maths investigation 72.41%.</p>
     </section>
 
     <div id="stages"></div>
