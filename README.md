@@ -1,6 +1,6 @@
 # Road to FIFO Sparky ⚡
 
-Personal goal tracker for a student in Perth, WA — Year 10 in 2027, aiming for a FIFO electrical apprenticeship after Year 12 (late 2028 / early 2029).
+Personal goal tracker for a student in Perth, WA — Year 10 in 2027, aiming for a FIFO electrical apprenticeship after Year 12 (late 2029 / early 2030).
 
 Single static page (`index.html`, no build step), hosted on Cloudflare Pages.
 

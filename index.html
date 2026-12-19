@@ -103,7 +103,7 @@ footer{margin-top:28px;text-align:center;color:var(--ink-faint);font-size:.88rem
   <header class="hero">
     <div class="bolt" aria-hidden="true">⚡</div>
     <h1>Road to FIFO Sparky</h1>
-    <p class="sub">Perth, WA &middot; Year 10 in 2027 &rarr; FIFO electrical apprenticeship after Year&nbsp;12 (late 2028 / early 2029)</p>
+    <p class="sub">Perth, WA &middot; Year 10 in 2027 &rarr; FIFO electrical apprenticeship after Year&nbsp;12 (late 2029 / early 2030)</p>
   </header>
 
   <div class="progress-sticky" role="status" aria-live="polite">
@@ -116,8 +116,8 @@ footer{margin-top:28px;text-align:center;color:var(--ink-faint);font-size:.88rem
 
   <main id="main">
     <section class="card" id="countdownCard">
-      <h2>⏳ FIFO application season <span class="count">opens 1 July 2028</span></h2>
-      <p>Year 12 FIFO application season &mdash; major Pilbara intakes and Perth group trainers. Saturday, 1 July 2028.</p>
+      <h2>⏳ FIFO application season <span class="count">opens 1 July 2029</span></h2>
+      <p>Year 12 FIFO application season &mdash; major Pilbara intakes and Perth group trainers. Sunday, 1 July 2029.</p>
       <div class="countdown" id="countdown" aria-live="off">
         <div><b id="cdDays">–</b><span>days</span></div>
         <div><b id="cdHours">–</b><span>hours</span></div>
@@ -174,7 +174,7 @@ footer{margin-top:28px;text-align:center;color:var(--ink-faint);font-size:.88rem
       <p>From the 2027 Year 7–9, Year 10 and Year 11–12 Curriculum Handbooks you uploaded. The handbooks themselves aren&rsquo;t on GitHub — just the facts from them.</p>
       <p><strong>Key contacts:</strong> VET &amp; Careers — Dr Michael Openshaw; Maths — Mrs Kerry Ellis; Science — Mr Richard Williams; Deputy Principal (Curriculum) — Mr James Ramsey.</p>
       <p><strong>Useful links:</strong> <a href="https://www.cet.asn.au/Courses/Pre-Apprenticeship">CET Pre-Apprenticeship (funded)</a> &middot; <a href="https://senior-secondary.scsa.wa.edu.au/the-wace/wace-requirements">WACE requirements (SCSA)</a> &middot; <a href="https://www.ufcc.wa.edu.au">ufcc.wa.edu.au</a></p>
-      <div class="reminder">⚠️ One thing to check: the handbooks run Year 10 (2027) → Year 11 (2028) → Year 12 (2029). Your dates say Year 12 in 2028 and the countdown is 1 July 2028 — I&rsquo;ve left your dates exactly as you wrote them. Tell me if you want it shifted to 2029.</div>
+      <div class="reminder">✅ Timeline fixed: Year 10 (2027) → Year 11 (2028) → Year 12 (2029), finishing late 2029 — so the countdown is now 1 July 2029.</div>
     </section>
 
     <section class="card" id="dataCard">
@@ -195,7 +195,7 @@ footer{margin-top:28px;text-align:center;color:var(--ink-faint);font-size:.88rem
 <script>
 "use strict";
 const LS_KEY = "fifo-sparky-v1";
-const TARGET = new Date("2028-07-01T00:00:00+08:00");
+const TARGET = new Date("2029-07-01T00:00:00+08:00");
 let uid = 0;
 const nid = () => "m" + Date.now().toString(36) + (uid++).toString(36) + Math.floor(Math.random()*1e4).toString(36);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -207,10 +207,10 @@ const DEFAULTS = {
   hours: { placement:0, logbook:0, night:0 },
   tickets: { whiteCardDate:"", lvrExpiry:"", wahDate:"", confinedDate:"" },
   stages: [
-    { id:"y9", icon:"📚", title:"Year 9 — right now (2026)", blurb:"This year sets up Year 10 — maths pathway and metal skills now decide which Year 10 maths stream you land in.",
+    { id:"y9", icon:"📚", title:"Year 9 — just finished (2026)", blurb:"Done — tick off what you landed, and confirm your Year 10 stream for 2027.",
       items:[
-        {text:"Stay in / move into Maths Pathway 1 (9M1) for Pre-Specialist, or Pathway 2 (9M2) for Pre-Methods",done:false,note:"Handbook (Year 7–9): Year 9 maths classes are set by performance and can change at any time on a teacher's recommendation. Pre-Specialist needs satisfactory performance in 9M1; Pre-Methods needs 9M2."},
-        {text:"Take Materials Technology — Metal in Year 9",done:false,note:"Handbook (Year 7–9): Year 9 metal context is on offer now, before the Year 10 metals elective."},
+        {text:"Confirm which Year 10 maths stream you're in for 2027 — Pre-Specialist or Pre-Methods",done:false,note:"Handbook: Pre-Specialist needs satisfactory performance in 9M1; Pre-Methods needs 9M2. Year 9 classes were set by performance."},
+        {text:"Take Materials Technology — Metal in Year 9",done:false,note:"Handbook (Year 7–9): Year 9 metal context was on offer this year, before the Year 10 metals elective."},
         {text:"Keep Science strong — it builds to Year 10 Science, then Physics",done:false,note:"Year 10 Science is the base for Physics ATAR (needs 60% in Year 10 Science)."},
         {text:"Know the rule: Specialist ATAR must be taken with Methods ATAR",done:false,note:"Handbook: Specialist is university-bound and must be taken with Methods — so aiming for Specialist means doing both."} ]},
     { id:"y10", icon:"🎒", title:"Year 10 (2027)", blurb:"Foundations — marks, OLNA, VET chat, work experience and your learner's permit.",
@@ -230,7 +230,7 @@ const DEFAULTS = {
         {text:"Study 6 courses in Year 11, including Religion & Life, English and a List B course",done:false,note:"Handbook: 6 courses is compulsory in Year 11, plus 2 reserve courses in case of timetabling clashes."},
         {text:"Meet the WACE literacy & numeracy standard",done:false,note:"WACE needs the breadth & depth standard plus the literacy/numeracy standard (OLNA)."},
         {text:"Step up to Crew Trainer or save a confirmed manager reference at Macca's",done:false,note:""} ]},
-    { id:"y12", icon:"🎓", title:"Year 12 (2028)", blurb:"Finish strong — Cert II done, manual licence, and watch the July FIFO window.",
+    { id:"y12", icon:"🎓", title:"Year 12 (2029)", blurb:"Finish strong — Cert II done, manual licence, and watch the July FIFO window.",
       items:[
         {text:"Complete UEE22025 Cert II in Electrotechnology",done:false,note:""},
         {text:"Keep 60%+ in Year 11 Methods and Physics to continue them into Year 12 ATAR",done:false,note:"Handbook: Year 12 Methods needs 60% in Year 11 Methods, Year 12 Physics needs 60% in Year 11 Physics (Specialist needs 55% in Year 11 Specialist)."},
@@ -412,7 +412,7 @@ function tickCountdown(){
   const now=new Date(), diff=TARGET-now;
   const note=document.getElementById("countdownNote");
   if(diff<=0){ ["cdDays","cdHours","cdMins","cdSecs"].forEach(id=>document.getElementById(id).textContent="0");
-    if(note) note.textContent="🎉 The July 2028 FIFO application window is open — get those applications in!"; return; }
+    if(note) note.textContent="🎉 The July 2029 FIFO application window is open — get those applications in!"; return; }
   const d=Math.floor(diff/86400000), h=Math.floor(diff/3600000)%24, m=Math.floor(diff/60000)%60, s=Math.floor(diff/1000)%60;
   document.getElementById("cdDays").textContent=d; document.getElementById("cdHours").textContent=String(h).padStart(2,"0");
   document.getElementById("cdMins").textContent=String(m).padStart(2,"0"); document.getElementById("cdSecs").textContent=String(s).padStart(2,"0");
