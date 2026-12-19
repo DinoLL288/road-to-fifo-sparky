@@ -160,6 +160,10 @@ footer{margin-top:28px;text-align:center;color:var(--ink-faint);font-size:.88rem
             </select>
           </label>
         </div>
+        <label>Birthday
+          <input id="pBirthday" data-profile="birthday" value="21 July 2011">
+        </label>
+        <p class="hint" style="margin-top:0">Turns 16 on 21 July 2027 (learner&rsquo;s permit), 17 on 21 July 2028 (P plates), 18 on 21 July 2029.</p>
         <label>Shift manager reference
           <select id="pRef" data-profile="managerRef">
             <option>Not asked yet</option><option>Asked — waiting</option><option>Confirmed — saved</option>
@@ -278,7 +282,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const DEFAULTS = {
   profile: { school:"Ursula Frayne Catholic College", schoolLevel:"Entering Year 10 (2027)", maths:"Pre-Methods / Specialist", job:"McDonald's crew member",
     shiftStreak:0, crewTrainer:"Working towards it", managerRef:"Not asked yet",
-    health:"Asthma — annual GP Asthma Action Plan", asthmaDate:"" },
+    health:"Asthma — annual GP Asthma Action Plan", asthmaDate:"", birthday:"21 July 2011" },
   hours: { placement:0, logbook:0, night:0 },
   tickets: { whiteCardDate:"", lvrExpiry:"", wahDate:"", confinedDate:"" },
   stages: [
@@ -298,7 +302,7 @@ const DEFAULTS = {
         {text:"Book Year 10 work experience with a commercial or industrial electrician",done:false,note:""},
         {text:"Build extra-low-voltage breadboard/Arduino circuit projects",done:false,note:""},
         {text:"Attend the Year 10 → 11 subject selection interview with a parent (compulsory before Year 11)",done:false,note:"Handbook: every Year 10 student gets a course counsellor; parents must attend the interview before entering Year 11. Pick 2 reserve courses as well."},
-        {text:"Turn 16 and pass WA Learner's Permit theory test",done:false,note:""} ]},
+        {text:"Turn 16 and pass WA Learner's Permit theory test",done:false,note:"21 July 2027 — your 16th birthday (born 21 July 2011). WA: learner's at 16, hold it 6 months and log 50 supervised hours (incl. 5 night hours) before the practical test."} ]},
     { id:"y11", icon:"🔧", title:"Year 11 (2028)", blurb:"Pre-apprenticeship starts — Methods, Physics, Cert II, placement hours and driving hours.",
       items:[
         {text:"Start Maths Methods, Physics, and UEE22025 Cert II in Electrotechnology",done:false,note:"Methods ATAR needs 60% in Year 10 Pre-Methods; Physics ATAR needs 60% in Year 10 Science."},
@@ -310,7 +314,7 @@ const DEFAULTS = {
       items:[
         {text:"Complete UEE22025 Cert II in Electrotechnology",done:false,note:""},
         {text:"Keep 60%+ in Year 11 Methods and Physics to continue them into Year 12 ATAR",done:false,note:"Handbook: Year 12 Methods needs 60% in Year 11 Methods, Year 12 Physics needs 60% in Year 11 Physics (Specialist needs 55% in Year 11 Specialist)."},
-        {text:"Pass WA Practical Driving Assessment in a manual car (red P-plates)",done:false,note:""},
+        {text:"Pass WA Practical Driving Assessment in a manual car (red P-plates)",done:false,note:"Eligible from 21 July 2028 — your 17th birthday, after 6 months on your learner's and 50 logbook hours. Manual test = a manual licence, which also covers automatics; an auto-only test would restrict you to autos, and work utes are often manual."},
         {text:"Watch July application window for major Pilbara FIFO intakes (e.g. Rio Tinto, BHP, Fortescue) and Perth group trainers (EGT)",done:false,note:""},
         {text:"Complete annual GP Asthma Action Plan check before pre-employment medicals",done:false,note:""} ]},
     { id:"post", icon:"🏗️", title:"Post-School & Site Tickets (18+)", blurb:"Tickets and the big one — Cert III and your WA Electrical Worker's Licence.",
@@ -397,6 +401,7 @@ function renderStages(){
         <label style="margin-top:10px">WA manual driving logbook <span><input type="number" min="0" max="50" step="1" value="${l}" data-hours="logbook" aria-label="Logbook hours"> / 50 hrs</span></label>
         <div class="bar"><i style="width:${Math.min(100,l/50*100)}%"></i></div>
         <p class="hint">Night hours: <input type="number" min="0" max="50" step="1" value="${n}" data-hours="night" style="width:80px;border:1px solid var(--line-strong);border-radius:8px;padding:6px 8px;text-align:right" aria-label="Night logbook hours"> / 50 hrs (included in the 50 above)</p>
+        <p class="hint">Why manual: a manual licence covers automatics too, and work utes are often manual — an auto-only licence would restrict you to autos.</p>
       </div>`;
     }
     if(s.id==="post"){
