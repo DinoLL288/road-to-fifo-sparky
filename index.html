@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Road to FIFO Sparky ⚡</title>
+<meta name="description" content="Personal goal tracker: Year 10 in Perth (2027) to a FIFO electrical apprenticeship after Year 12.">
+<style>
+/* Standard theme — same as the other sites: one light theme, still water.
+   bg #c8edff, white cards, ink #1c3850, accent #2c6e92, gold thread. No dark mode. */
+:root{
+  --bg:#c8edff; --surface:#fff; --surface-soft:#eef3f6; --line:#dbe4ea; --line-strong:#c3d1da;
+  --ink:#1c3850; --ink-soft:#52697b; --ink-faint:#6b8090;
+  --accent:#2c6e92; --accent-ink:#1f5778; --accent-soft:#e4eff5;
+  --gold:#b48a2e; --gold-soft:#ecd7a0; --gold-ink:#7a5d1a;
+  --danger:#a1443a; --danger-soft:#fbece9; --ok:#2f7553; --ok-soft:#e6f3ec;
+  --r-sm:12px; --r-md:16px; --r-lg:22px;
+  --shadow:0 1px 2px rgba(28,56,80,.05),0 10px 28px rgba(28,56,80,.07);
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:Georgia,"Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--font-body);font-size:1rem;line-height:1.6;color:var(--ink);
+  background-color:var(--bg);background-image:linear-gradient(180deg,#c8edff 0,var(--bg) 360px);background-repeat:no-repeat}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h1{font-weight:400;font-size:clamp(1.9rem,6vw,2.6rem)}
+h2{font-size:1.3rem} h3{font-size:1.12rem}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold-soft);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 48px}
+header.hero{padding:28px 4px 8px;text-align:center}
+.hero .bolt{font-size:2rem}
+.hero p.sub{color:var(--ink-soft);margin:.5em auto 0;max-width:52ch}
+.progress-sticky{position:sticky;top:0;z-index:20;margin:14px -14px 0;padding:10px 14px 12px;
+  background:rgba(200,237,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.progress-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600}
+.progress-row span:last-child{color:var(--accent-ink);white-space:nowrap}
+.bar{height:14px;background:#fff;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#4a9bc2);border-radius:999px;transition:width .3s ease}
+.saved-line{font-size:.85rem;color:var(--ink-faint);margin-top:6px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;-webkit-overflow-scrolling:touch}
+.tabs button{flex:0 0 auto;border:1px solid var(--line-strong);background:#fff;color:var(--ink);
+  padding:8px 14px;border-radius:999px;font-weight:600}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
+  padding:18px;margin-top:16px}
+.card h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h2 .count{font-family:var(--font-body);font-size:.85rem;color:var(--ink-faint);font-weight:600;white-space:nowrap}
+.stage-head{display:flex;gap:10px;align-items:flex-start}
+.stage-head .emoji{font-size:1.6rem;line-height:1.2}
+.stage-head p{color:var(--ink-soft);font-size:.95rem;margin:.3em 0 0}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;text-align:center}
+.countdown div{background:var(--surface-soft);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 4px}
+.countdown b{display:block;font-family:var(--font-display);font-size:1.6rem;font-weight:400;color:var(--accent-ink)}
+.countdown span{font-size:.8rem;color:var(--ink-soft)}
+.milestone{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.milestone:first-of-type{border-top:0}
+.milestone input[type="checkbox"]{width:24px;height:24px;flex:0 0 auto;margin-top:2px;accent-color:var(--accent)}
+.milestone .body{flex:1;min-width:0}
+.milestone .title{font-weight:600;line-height:1.4}
+.milestone.done .title{color:var(--ink-faint);text-decoration:line-through}
+.milestone textarea{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:8px 10px;background:var(--surface-soft);resize:vertical;min-height:38px;font-size:.95rem}
+.milestone .row-actions{display:flex;gap:6px;flex:0 0 auto}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 9px;line-height:1;color:var(--ink-soft)}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.icon-btn.danger:hover{border-color:var(--danger);color:var(--danger)}
+.title-edit{width:100%;border:1px solid var(--accent);border-radius:8px;padding:6px 8px}
+.add-row{display:flex;gap:8px;margin-top:12px}
+.add-row input{flex:1;border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:10px 12px;min-width:0}
+.btn{border:0;border-radius:999px;padding:10px 16px;font-weight:700;background:var(--accent);color:#fff}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.ghost{background:#fff;color:var(--accent-ink);border:1px solid var(--line-strong)}
+.btn.small{padding:8px 12px}
+.hours{margin-top:12px}
+.hours label{display:flex;justify-content:space-between;font-weight:600;gap:10px}
+.hours input[type="number"]{width:90px;border:1px solid var(--line-strong);border-radius:8px;padding:6px 8px;text-align:right}
+.hours .bar{height:12px}
+.hours .hint{font-size:.88rem;color:var(--ink-soft)}
+.profile-grid{display:grid;gap:12px;margin-top:12px}
+.profile-grid label{font-weight:600;font-size:.92rem;display:block}
+.profile-grid label span{color:var(--ink-soft);font-weight:400}
+.profile-grid input,.profile-grid select{width:100%;margin-top:4px;border:1px solid var(--line-strong);
+  border-radius:var(--r-sm);padding:10px 12px;background:#fff}
+.profile-grid .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reminder{margin-top:10px;background:var(--gold-soft);border-radius:var(--r-md);padding:10px 12px;font-size:.95rem}
+.reminder.overdue{background:var(--danger-soft)}
+.ticket-dates{display:grid;gap:10px;margin-top:12px}
+.ticket-dates label{font-weight:600;font-size:.92rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ticket-dates input[type="date"]{border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px}
+.expiry{font-size:.88rem;font-weight:700}
+.expiry.ok{color:var(--ok)} .expiry.soon{color:var(--gold-ink)} .expiry.overdue{color:var(--danger)}
+.data-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+footer{margin-top:28px;text-align:center;color:var(--ink-faint);font-size:.88rem}
+.hidden{display:none!important}
+@media (max-width:480px){ .profile-grid .two{grid-template-columns:1fr} .countdown b{font-size:1.3rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="bolt" aria-hidden="true">⚡</div>
+    <h1>Road to FIFO Sparky</h1>
+    <p class="sub">Perth, WA &middot; Year 10 in 2027 &rarr; FIFO electrical apprenticeship after Year&nbsp;12 (late 2028 / early 2029)</p>
+  </header>
+
+  <div class="progress-sticky" role="status" aria-live="polite">
+    <div class="progress-row"><span>Overall progress</span><span id="progressText">0%</span></div>
+    <div class="bar" aria-hidden="true"><i id="progressBar" style="width:0%"></i></div>
+    <div class="saved-line"><span id="progressCount">0 of 0 milestones done</span> &middot; <span id="savedAt">Saved in this browser</span></div>
+  </div>
+
+  <nav class="tabs" aria-label="Sections" id="tabs"></nav>
+
+  <main id="main">
+    <section class="card" id="countdownCard">
+      <h2>⏳ FIFO application season <span class="count">opens 1 July 2028</span></h2>
+      <p>Year 12 FIFO application season &mdash; major Pilbara intakes and Perth group trainers. Saturday, 1 July 2028.</p>
+      <div class="countdown" id="countdown" aria-live="off">
+        <div><b id="cdDays">–</b><span>days</span></div>
+        <div><b id="cdHours">–</b><span>hours</span></div>
+        <div><b id="cdMins">–</b><span>minutes</span></div>
+        <div><b id="cdSecs">–</b><span>seconds</span></div>
+      </div>
+      <p id="countdownNote" style="color:var(--ink-soft);font-size:.92rem"></p>
+    </section>
+
+    <section class="card" id="profileCard">
+      <h2>🧑‍🎓 Starting profile <span class="count">tap a field to edit</span></h2>
+      <div class="profile-grid">
+        <label>School
+          <input id="pSchoolName" data-profile="school" value="Ursula Frayne Catholic College">
+        </label>
+        <label>School level
+          <input id="pSchool" data-profile="schoolLevel" value="Entering Year 10 (2027)">
+        </label>
+        <label>Maths stream
+          <input id="pMaths" data-profile="maths" value="Pre-Methods / Specialist">
+        </label>
+        <label>Current job
+          <input id="pJob" data-profile="job" value="McDonald's crew member">
+        </label>
+        <div class="two">
+          <label>Shift streak <span>(shifts in a row)</span>
+            <input id="pStreak" data-profile="shiftStreak" type="number" min="0" value="0">
+          </label>
+          <label>Crew Trainer goal
+            <select id="pTrainer" data-profile="crewTrainer">
+              <option>Working towards it</option><option>Crew Trainer — achieved</option><option>Not yet started</option>
+            </select>
+          </label>
+        </div>
+        <label>Shift manager reference
+          <select id="pRef" data-profile="managerRef">
+            <option>Not asked yet</option><option>Asked — waiting</option><option>Confirmed — saved</option>
+          </select>
+        </label>
+        <label>Health — Asthma
+          <input id="pHealth" data-profile="health" value="Asthma — annual GP Asthma Action Plan">
+        </label>
+        <label>Last GP Asthma Action Plan check
+          <input id="pAsthmaDate" data-profile="asthmaDate" type="date">
+        </label>
+      </div>
+      <div class="reminder" id="asthmaReminder">🩺 Annual GP Asthma Action Plan: add the date of your last check above and I&rsquo;ll remind you when the next one is due.</div>
+    </section>
+
+    <div id="stages"></div>
+
+    <section class="card" id="handbookCard">
+      <h2>📖 From your handbooks <span class="count">Ursula Frayne, 2027</span></h2>
+      <p>From the 2027 Year 7–9, Year 10 and Year 11–12 Curriculum Handbooks you uploaded. The handbooks themselves aren&rsquo;t on GitHub — just the facts from them.</p>
+      <p><strong>Key contacts:</strong> VET &amp; Careers — Dr Michael Openshaw; Maths — Mrs Kerry Ellis; Science — Mr Richard Williams; Deputy Principal (Curriculum) — Mr James Ramsey.</p>
+      <p><strong>Useful links:</strong> <a href="https://www.cet.asn.au/Courses/Pre-Apprenticeship">CET Pre-Apprenticeship (funded)</a> &middot; <a href="https://senior-secondary.scsa.wa.edu.au/the-wace/wace-requirements">WACE requirements (SCSA)</a> &middot; <a href="https://www.ufcc.wa.edu.au">ufcc.wa.edu.au</a></p>
+      <div class="reminder">⚠️ One thing to check: the handbooks run Year 10 (2027) → Year 11 (2028) → Year 12 (2029). Your dates say Year 12 in 2028 and the countdown is 1 July 2028 — I&rsquo;ve left your dates exactly as you wrote them. Tell me if you want it shifted to 2029.</div>
+    </section>
+
+    <section class="card" id="dataCard">
+      <h2>💾 Your progress <span class="count">autosaves in this browser</span></h2>
+      <p>Everything &mdash; ticks, hours, notes and profile &mdash; saves automatically to this browser&rsquo;s localStorage. Export a backup so you never lose it.</p>
+      <div class="data-row">
+        <button class="btn" id="exportBtn" type="button">Export JSON</button>
+        <button class="btn ghost" id="importBtn" type="button">Import JSON</button>
+        <button class="btn ghost" id="resetBtn" type="button">Reset all</button>
+        <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+      </div>
+      <p style="color:var(--ink-soft);font-size:.92rem">Import replaces everything on this page with the file you choose.</p>
+    </section>
+  </main>
+  <footer>Road to FIFO Sparky &middot; Perth, WA &middot; Built for Luke &middot; UEE22025 &middot; UEE30820</footer>
+</div>
+
+<script>
+"use strict";
+const LS_KEY = "fifo-sparky-v1";
+const TARGET = new Date("2028-07-01T00:00:00+08:00");
+let uid = 0;
+const nid = () => "m" + Date.now().toString(36) + (uid++).toString(36) + Math.floor(Math.random()*1e4).toString(36);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const DEFAULTS = {
+  profile: { school:"Ursula Frayne Catholic College", schoolLevel:"Entering Year 10 (2027)", maths:"Pre-Methods / Specialist", job:"McDonald's crew member",
+    shiftStreak:0, crewTrainer:"Working towards it", managerRef:"Not asked yet",
+    health:"Asthma — annual GP Asthma Action Plan", asthmaDate:"" },
+  hours: { placement:0, logbook:0, night:0 },
+  tickets: { whiteCardDate:"", lvrExpiry:"", wahDate:"", confinedDate:"" },
+  stages: [
+    { id:"y9", icon:"📚", title:"Year 9 — right now (2026)", blurb:"This year sets up Year 10 — maths pathway and metal skills now decide which Year 10 maths stream you land in.",
+      items:[
+        {text:"Stay in / move into Maths Pathway 1 (9M1) for Pre-Specialist, or Pathway 2 (9M2) for Pre-Methods",done:false,note:"Handbook (Year 7–9): Year 9 maths classes are set by performance and can change at any time on a teacher's recommendation. Pre-Specialist needs satisfactory performance in 9M1; Pre-Methods needs 9M2."},
+        {text:"Take Materials Technology — Metal in Year 9",done:false,note:"Handbook (Year 7–9): Year 9 metal context is on offer now, before the Year 10 metals elective."},
+        {text:"Keep Science strong — it builds to Year 10 Science, then Physics",done:false,note:"Year 10 Science is the base for Physics ATAR (needs 60% in Year 10 Science)."},
+        {text:"Know the rule: Specialist ATAR must be taken with Methods ATAR",done:false,note:"Handbook: Specialist is university-bound and must be taken with Methods — so aiming for Specialist means doing both."} ]},
+    { id:"y10", icon:"🎒", title:"Year 10 (2027)", blurb:"Foundations — marks, OLNA, VET chat, work experience and your learner's permit.",
+      items:[
+        {text:"Keep top marks in Pre-Methods/Specialist Maths and Physics science units",done:false,note:"Handbook cut-offs: 60%+ in Pre-Methods for Year 11 Methods ATAR, 65% in Pre-Specialist (A/B grade) for Specialist ATAR, 60% in Year 10 Science for Physics ATAR."},
+        {text:"Confirm OLNA Category 3 status",done:false,note:"OLNA literacy & numeracy standard is part of WACE — needed for English ATAR too."},
+        {text:"Talk to school VET coordinator in Term 1 about Year 11–12 Pre-Apprenticeship in Schools (UEE22025 Certificate II in Electrotechnology Career Start)",done:false,note:"VET & Careers Head is Dr Michael Openshaw (michael.openshaw@cewa.edu.au). UEE22025 is off-campus via CET, not an on-campus course — see the CET item in Year 11."},
+        {text:"Pick Materials Technology (Metals) as a Year 10 elective",done:false,note:"Handbook: Semester 2, welding, bending, shaping, lathe work, CAD and plasma/laser, $80, max 16 students. The trades precursor — and 50% in Year 10 Materials Technology is the prerequisite for Year 11 Cert II Engineering."},
+        {text:"Book Year 10 work experience with a commercial or industrial electrician",done:false,note:""},
+        {text:"Build extra-low-voltage breadboard/Arduino circuit projects",done:false,note:""},
+        {text:"Attend the Year 10 → 11 subject selection interview with a parent (compulsory before Year 11)",done:false,note:"Handbook: every Year 10 student gets a course counsellor; parents must attend the interview before entering Year 11. Pick 2 reserve courses as well."},
+        {text:"Turn 16 and pass WA Learner's Permit theory test",done:false,note:""} ]},
+    { id:"y11", icon:"🔧", title:"Year 11 (2028)", blurb:"Pre-apprenticeship starts — Methods, Physics, Cert II, placement hours and driving hours.",
+      items:[
+        {text:"Start Maths Methods, Physics, and UEE22025 Cert II in Electrotechnology",done:false,note:"Methods ATAR needs 60% in Year 10 Pre-Methods; Physics ATAR needs 60% in Year 10 Science."},
+        {text:"Apply through My Path for the CET pre-apprenticeship (College of Electrical Training, funded)",done:false,note:"Handbook: UEE22025 is an off-campus VET program via CET — cet.asn.au/Courses/Pre-Apprenticeship. Fill in the My Path off-campus application form at school."},
+        {text:"Study 6 courses in Year 11, including Religion & Life, English and a List B course",done:false,note:"Handbook: 6 courses is compulsory in Year 11, plus 2 reserve courses in case of timetabling clashes."},
+        {text:"Meet the WACE literacy & numeracy standard",done:false,note:"WACE needs the breadth & depth standard plus the literacy/numeracy standard (OLNA)."},
+        {text:"Step up to Crew Trainer or save a confirmed manager reference at Macca's",done:false,note:""} ]},
+    { id:"y12", icon:"🎓", title:"Year 12 (2028)", blurb:"Finish strong — Cert II done, manual licence, and watch the July FIFO window.",
+      items:[
+        {text:"Complete UEE22025 Cert II in Electrotechnology",done:false,note:""},
+        {text:"Keep 60%+ in Year 11 Methods and Physics to continue them into Year 12 ATAR",done:false,note:"Handbook: Year 12 Methods needs 60% in Year 11 Methods, Year 12 Physics needs 60% in Year 11 Physics (Specialist needs 55% in Year 11 Specialist)."},
+        {text:"Pass WA Practical Driving Assessment in a manual car (red P-plates)",done:false,note:""},
+        {text:"Watch July application window for major Pilbara FIFO intakes (e.g. Rio Tinto, BHP, Fortescue) and Perth group trainers (EGT)",done:false,note:""},
+        {text:"Complete annual GP Asthma Action Plan check before pre-employment medicals",done:false,note:""} ]},
+    { id:"post", icon:"🏗️", title:"Post-School & Site Tickets (18+)", blurb:"Tickets and the big one — Cert III and your WA Electrical Worker's Licence.",
+      items:[
+        {text:"White Card (Construction Induction)",done:false,note:""},
+        {text:"Low Voltage Rescue (LVR) + CPR",done:false,note:""},
+        {text:"Working at Heights",done:false,note:""},
+        {text:"Confined Space Entry",done:false,note:""},
+        {text:"Complete 4-year UEE30820 Certificate III in Electrotechnology Electrician + WA Electrical Worker's Licence",done:false,note:""} ]}
+  ]
+};
+DEFAULTS.stages.forEach(s => s.items.forEach(i => i.id = nid()));
+
+function load(){
+  try{ const raw = localStorage.getItem(LS_KEY); if(!raw) return structuredClone(DEFAULTS);
+    const p = JSON.parse(raw);
+    const d = structuredClone(DEFAULTS);
+    if(p.profile) Object.assign(d.profile, p.profile);
+    if(p.hours) Object.assign(d.hours, p.hours);
+    if(p.tickets) Object.assign(d.tickets, p.tickets);
+    if(Array.isArray(p.stages)) d.stages = p.stages.map((s,i)=>({
+      id:s.id||d.stages[i]?.id||nid(), icon:s.icon||d.stages[i]?.icon||"📌",
+      title:s.title||d.stages[i]?.title||"Stage", blurb:s.blurb||"",
+      items:(Array.isArray(s.items)?s.items:[]).map(it=>({id:it.id||nid(),text:it.text||"",done:!!it.done,note:it.note||""})) }));
+    return d;
+  }catch(e){ return structuredClone(DEFAULTS); }
+}
+let state = load();
+let filter = "all";
+let saveTimer = null;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+    const el = document.getElementById("savedAt");
+    if(el) el.textContent = "Saved " + new Date().toLocaleTimeString("en-AU",{hour:"2-digit",minute:"2-digit"});
+  }, 150);
+}
+function saveNow(){ clearTimeout(saveTimer); try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+  document.getElementById("savedAt").textContent = "Saved " + new Date().toLocaleTimeString("en-AU",{hour:"2-digit",minute:"2-digit"}); }
+
+function allItems(){ return state.stages.flatMap(s=>s.items); }
+function updateProgress(){
+  const items = allItems(), done = items.filter(i=>i.done).length;
+  const pct = items.length ? Math.round(done/items.length*100) : 0;
+  document.getElementById("progressBar").style.width = pct+"%";
+  document.getElementById("progressText").textContent = pct+"%";
+  document.getElementById("progressCount").textContent = done+" of "+items.length+" milestones done";
+}
+function expiryLabel(dateStr){
+  if(!dateStr) return {cls:"", text:"No date set"};
+  const d = new Date(dateStr+"T00:00:00+08:00"), now = new Date();
+  const days = Math.ceil((d - new Date(now.toDateString()))/86400000);
+  if(days < 0) return {cls:"overdue", text:"Expired "+Math.abs(days)+" day"+(Math.abs(days)===1?"":"s")+" ago"};
+  if(days === 0) return {cls:"overdue", text:"Expires today"};
+  if(days <= 30) return {cls:"soon", text: days+" day"+(days===1?"":"s")+" left"};
+  return {cls:"ok", text: days+" days left"};
+}
+function renderTabs(){
+  const tabs = [{id:"all",label:"All stages"}, ...state.stages.map(s=>({id:s.id,label:s.title}))];
+  document.getElementById("tabs").innerHTML = tabs.map(t=>
+    `<button type="button" data-filter="${esc(t.id)}" aria-pressed="${filter===t.id}">${esc(t.label)}</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{
+    filter = b.dataset.filter; renderTabs();
+    document.querySelectorAll("#stages .card").forEach(c=>{ c.classList.toggle("hidden", filter!=="all" && c.dataset.stage!==filter); });
+    if(filter!=="all"){ const el=document.querySelector(`#stages .card[data-stage="${filter}"]`); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+  }));
+}
+function renderStages(){
+  const host = document.getElementById("stages");
+  host.innerHTML = state.stages.map(s=>{
+    const done = s.items.filter(i=>i.done).length;
+    let extra = "";
+    if(s.id==="y11"){
+      const p = state.hours.placement, l = state.hours.logbook, n = state.hours.night;
+      extra = `<div class="hours">
+        <label>Pre-apprenticeship placement <span><input type="number" min="0" max="150" step="1" value="${p}" data-hours="placement" aria-label="Placement hours"> / 150 hrs</span></label>
+        <div class="bar"><i style="width:${Math.min(100,p/150*100)}%"></i></div>
+        <label style="margin-top:10px">WA manual driving logbook <span><input type="number" min="0" max="50" step="1" value="${l}" data-hours="logbook" aria-label="Logbook hours"> / 50 hrs</span></label>
+        <div class="bar"><i style="width:${Math.min(100,l/50*100)}%"></i></div>
+        <p class="hint">Night hours: <input type="number" min="0" max="50" step="1" value="${n}" data-hours="night" style="width:80px;border:1px solid var(--line-strong);border-radius:8px;padding:6px 8px;text-align:right" aria-label="Night logbook hours"> / 50 hrs (included in the 50 above)</p>
+      </div>`;
+    }
+    if(s.id==="post"){
+      const t = state.tickets, lvr = expiryLabel(t.lvrExpiry);
+      extra = `<div class="ticket-dates">
+        <label>White Card date <input type="date" data-ticket="whiteCardDate" value="${esc(t.whiteCardDate)}"></label>
+        <label>LVR + CPR expiry <span style="display:flex;gap:8px;align-items:center"><input type="date" data-ticket="lvrExpiry" value="${esc(t.lvrExpiry)}"><span class="expiry ${lvr.cls}">${esc(lvr.text)}</span></span></label>
+        <label>Working at Heights date <input type="date" data-ticket="wahDate" value="${esc(t.wahDate)}"></label>
+        <label>Confined Space date <input type="date" data-ticket="confinedDate" value="${esc(t.confinedDate)}"></label>
+      </div><p class="hint" style="color:var(--ink-soft);font-size:.9rem">LVR + CPR renews every year — set the expiry date and it will warn you here when it is due.</p>`;
+    }
+    return `<section class="card" data-stage="${esc(s.id)}">
+      <div class="stage-head"><span class="emoji" aria-hidden="true">${esc(s.icon)}</span>
+        <div><h2>${esc(s.title)} <span class="count">${done}/${s.items.length} done</span></h2><p>${esc(s.blurb)}</p></div></div>
+      ${extra}
+      <div>${s.items.map(it=>`<div class="milestone${it.done?" done":""}">
+        <input type="checkbox" data-id="${it.id}" ${it.done?"checked":""} aria-label="Done: ${esc(it.text)}">
+        <div class="body"><div class="title" data-id="${it.id}">${esc(it.text)}</div>
+          <textarea data-note="${it.id}" placeholder="Add a short note…" aria-label="Note for ${esc(it.text)}">${esc(it.note)}</textarea></div>
+        <div class="row-actions">
+          <button type="button" class="icon-btn" data-edit="${it.id}" title="Edit milestone" aria-label="Edit milestone">✏️</button>
+          <button type="button" class="icon-btn danger" data-del="${it.id}" title="Delete milestone" aria-label="Delete milestone">🗑️</button>
+        </div></div>`).join("")}</div>
+      <div class="add-row"><input type="text" placeholder="Add a milestone to ${esc(s.title)}…" data-add-input="${esc(s.id)}" aria-label="New milestone">
+        <button type="button" class="btn small" data-add="${esc(s.id)}">+ Add</button></div>
+    </section>`;
+  }).join("");
+  bindStages();
+  updateProgress();
+}
+function findItem(id){ for(const s of state.stages){ const it=s.items.find(x=>x.id===id); if(it) return {stage:s,item:it}; } return null; }
+function bindStages(){
+  document.querySelectorAll("#stages input[type=checkbox]").forEach(cb=>cb.addEventListener("change",()=>{
+    const f=findItem(cb.dataset.id); if(!f) return; f.item.done=cb.checked; save(); renderStages(); }));
+  document.querySelectorAll("#stages textarea[data-note]").forEach(ta=>ta.addEventListener("input",()=>{
+    const f=findItem(ta.dataset.note); if(!f) return; f.item.note=ta.value; save(); }));
+  document.querySelectorAll("#stages [data-del]").forEach(b=>b.addEventListener("click",()=>{
+    const f=findItem(b.dataset.del); if(!f) return;
+    if(!confirm("Delete this milestone?\n\n"+f.item.text)) return;
+    f.stage.items=f.stage.items.filter(x=>x.id!==f.item.id); saveNow(); renderStages(); renderTabs(); }));
+  document.querySelectorAll("#stages [data-edit]").forEach(b=>b.addEventListener("click",()=>{
+    const f=findItem(b.dataset.edit); if(!f) return;
+    const titleEl=document.querySelector(`.milestone .title[data-id="${f.item.id}"]`); if(!titleEl) return;
+    const input=document.createElement("input"); input.className="title-edit"; input.value=f.item.text;
+    input.setAttribute("aria-label","Edit milestone text");
+    titleEl.replaceWith(input); input.focus(); input.select();
+    const commit=()=>{ const v=input.value.trim(); if(v) f.item.text=v; saveNow(); renderStages(); };
+    input.addEventListener("blur",commit);
+    input.addEventListener("keydown",e=>{ if(e.key==="Enter") commit(); if(e.key==="Escape") renderStages(); });
+  }));
+  const addOne=(stageId)=>{
+    const inp=document.querySelector(`[data-add-input="${stageId}"]`); if(!inp) return;
+    const v=inp.value.trim(); if(!v) { inp.focus(); return; }
+    const s=state.stages.find(x=>x.id===stageId); if(!s) return;
+    s.items.push({id:nid(),text:v,done:false,note:""}); saveNow(); renderStages();
+    const n=document.querySelector(`[data-add-input="${stageId}"]`); if(n) n.focus();
+  };
+  document.querySelectorAll("#stages [data-add]").forEach(b=>b.addEventListener("click",()=>addOne(b.dataset.add)));
+  document.querySelectorAll("#stages [data-add-input]").forEach(i=>i.addEventListener("keydown",e=>{ if(e.key==="Enter") addOne(i.dataset.addInput); }));
+  document.querySelectorAll("#stages [data-hours]").forEach(inp=>inp.addEventListener("input",()=>{
+    const k=inp.dataset.hours, max=k==="placement"?150:50;
+    let v=Math.max(0,Math.min(max,parseInt(inp.value||"0",10)||0));
+    state.hours[k]=v; save(); updateHoursBars(); }));
+  document.querySelectorAll("#stages [data-ticket]").forEach(inp=>inp.addEventListener("change",()=>{
+    state.tickets[inp.dataset.ticket]=inp.value; saveNow(); renderStages(); }));
+}
+function updateHoursBars(){
+  // Re-render bars without losing focus: update widths only
+  const p=state.hours.placement, l=state.hours.logbook;
+  document.querySelectorAll("#stages .hours .bar i").forEach((el,i)=>{ el.style.width=(i===0?Math.min(100,p/150*100):Math.min(100,l/50*100))+"%"; });
+}
+function renderProfile(){
+  document.querySelectorAll("[data-profile]").forEach(el=>{
+    const k=el.dataset.profile, v=state.profile[k];
+    if(el.type==="number") el.value=v??0; else el.value=v??"";
+    el.addEventListener("input",()=>{ state.profile[k]= el.type==="number" ? (parseInt(el.value||"0",10)||0) : el.value; save(); renderAsthma(); });
+    el.addEventListener("change",()=>{ state.profile[k]= el.type==="number" ? (parseInt(el.value||"0",10)||0) : el.value; saveNow(); renderAsthma(); });
+  });
+  renderAsthma();
+}
+function renderAsthma(){
+  const el=document.getElementById("asthmaReminder"); if(!el) return;
+  const d=state.profile.asthmaDate;
+  if(!d){ el.classList.remove("overdue"); el.textContent="🩺 Annual GP Asthma Action Plan: add the date of your last check above and I’ll remind you when the next one is due."; return; }
+  const last=new Date(d+"T00:00:00+08:00");
+  const due=new Date(last); due.setFullYear(due.getFullYear()+1);
+  const days=Math.ceil((due-new Date(new Date().toDateString()))/86400000);
+  const dueStr=due.toLocaleDateString("en-AU",{day:"numeric",month:"long",year:"numeric"});
+  if(days<0){ el.classList.add("overdue"); el.textContent="🩺 Asthma Action Plan overdue — last check "+last.toLocaleDateString("en-AU")+", next was due "+dueStr+". Book your GP before pre-employment medicals."; }
+  else if(days<=30){ el.classList.remove("overdue"); el.textContent="🩺 Asthma Action Plan due soon — next check due "+dueStr+" ("+days+" days). Book your GP."; }
+  else { el.classList.remove("overdue"); el.textContent="🩺 Asthma Action Plan: last check "+last.toLocaleDateString("en-AU")+" — next due "+dueStr+" ("+days+" days)."; }
+}
+function tickCountdown(){
+  const now=new Date(), diff=TARGET-now;
+  const note=document.getElementById("countdownNote");
+  if(diff<=0){ ["cdDays","cdHours","cdMins","cdSecs"].forEach(id=>document.getElementById(id).textContent="0");
+    if(note) note.textContent="🎉 The July 2028 FIFO application window is open — get those applications in!"; return; }
+  const d=Math.floor(diff/86400000), h=Math.floor(diff/3600000)%24, m=Math.floor(diff/60000)%60, s=Math.floor(diff/1000)%60;
+  document.getElementById("cdDays").textContent=d; document.getElementById("cdHours").textContent=String(h).padStart(2,"0");
+  document.getElementById("cdMins").textContent=String(m).padStart(2,"0"); document.getElementById("cdSecs").textContent=String(s).padStart(2,"0");
+  if(note) note.textContent="That is "+d.toLocaleString("en-AU")+" days to go — applications for Rio Tinto, BHP, Fortescue and EGT open around then.";
+}
+document.getElementById("exportBtn").addEventListener("click",()=>{
+  saveNow();
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="road-to-fifo-sparky-backup-"+new Date().toISOString().slice(0,10)+".json"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+});
+document.getElementById("importBtn").addEventListener("click",()=>document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{ const p=JSON.parse(r.result);
+      if(!p || !Array.isArray(p.stages)) throw new Error("not a tracker file");
+      localStorage.setItem(LS_KEY, JSON.stringify(p)); state=load();
+      renderProfile(); renderTabs(); renderStages(); saveNow();
+      alert("Imported — your progress is restored.");
+    }catch(err){ alert("That file could not be imported. Pick a JSON export from this tracker."); } };
+  r.readAsText(f); e.target.value="";
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  if(!confirm("Reset everything back to the starting tracker? This clears all ticks, hours and notes in this browser.")) return;
+  localStorage.removeItem(LS_KEY); state=load(); renderProfile(); renderTabs(); renderStages(); saveNow();
+});
+renderProfile(); renderTabs(); renderStages(); tickCountdown(); setInterval(tickCountdown,1000);
+</script>
+</body>
+</html>
