@@ -7,10 +7,10 @@ Single static page (`index.html`, no build step), hosted on Cloudflare Pages.
 ## What's in it
 
 - **Starting profile card (editable):** school level, maths stream, McDonald's crew job, shift streak, Crew Trainer goal, shift manager reference status, asthma + annual GP Asthma Action Plan reminder.
-- **Milestones by stage:** Year 10 (2027), Year 11 (2028), Year 12 (2028), Post-School & Site Tickets (18+). Every milestone can be ticked, edited, deleted, given a short note, and new ones added.
+- **Milestones by stage:** Year 10 (2027), Year 11 (2028), Year 12 (2029), Post-School & Site Tickets (18+). Every milestone can be ticked, edited, deleted, given a short note, and new ones added.
 - **Hour trackers:** 150 pre-apprenticeship placement hours and 50 WA manual logbook hours (including night hours), each with a progress bar.
 - **Tickets:** White Card, LVR + CPR (with annual expiry date tracker), Working at Heights, Confined Space Entry, plus the 4-year UEE30820 Cert III in Electrotechnology + WA Electrical Worker's Licence.
-- **Countdown** to 1 July 2028 — Year 12 FIFO application season (Rio Tinto, BHP, Fortescue, EGT).
+- **Countdown** to 1 July 2029 — Year 12 FIFO application season (Rio Tinto, BHP, Fortescue, EGT).
 - **Top overall progress bar** that updates as milestones are ticked.
 
 ## Saving
